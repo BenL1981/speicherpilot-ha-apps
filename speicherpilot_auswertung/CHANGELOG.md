@@ -1,3 +1,8 @@
+## 1.8
+
+- Nachtbewertung 1.3.6: Schwelle für „Netzladung nicht umgesetzt“ von 0,1 auf 0,25 kWh angehoben (gilt für Warnung, Hauptstatus „prüfbedarf“ und Umsetzungsbewertung). Anlass Nacht 30.11./01.12.2026: 0,12 kWh Abweichung beim AC+ (rund 1 % SoC, Rundung) löste „prüfbedarf“ aus. Echte Abweichungen der Historie (0,18; 1,94; 3,52 kWh) liegen darüber. Die Abweichung selbst wird weiter ausgewiesen.
+- Die letzte Nacht wird nach der Installation einmal neu bewertet (neue `APP_VERSION`). Keine Sensoren, Attribute, Einheiten oder Statuswerte geändert.
+
 ## 1.7
 
 - Nachtbewertung 1.3.5: Die Stunden-Momentaufnahme ordnet auch dann ein, wenn der Solver die Entscheidungszeile des Stundenwechsel-Laufs wegen seiner 60-Sekunden-Grenze nicht geschrieben hat (5-Minuten-Lauf kurz vor hh:00). Der Lauf erbt dann die Diagnose des Laufs davor (gleiche Solver-Version, höchstens 90 s); sie muss der Ursache der Momentaufnahme entsprechen. Bisher wurde der Netzbezug solcher Stunden zu Unrecht als „nicht zuordenbar“ gebucht (Nacht 22./23.11.2026: 3,93 kWh, Meldung „prüfbedarf“).
