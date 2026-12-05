@@ -1,3 +1,9 @@
+## 1.9
+
+- Ex-post 1.3.0: **Stufe B – automatische Rückstellung** (STUFE_B_RUECKSTELLUNG.md). Steht im Helfer `input_text.speicherpilot_stufe_b` ein von Ben freigegebener Wert (`parameter=wert`, nur `terminal_value_quantile`, `reserve_premium_eur_per_kwh`, `tail_reserve_hours`), rechnet Ex-post den Stand aus apps.yaml als Schattenkandidat `basis` mit und prüft nach jedem finalen Tag die Auslöser (mehr Mindest-SoC-Treffer, Nachtbewertung `fehler`, Tagesnachteil > 0,50 €, ab Tag 7 kumuliert, Solver-Zustand > 60 min nicht ok, > 5 % ungültige Läufe; nach 14 Tagen ohne Vorteil). Auslöser → Helfer leeren (Solver plant ab dem nächsten Lauf mit apps.yaml), iPhone-Push, Wert 30 Tage gesperrt. Solver-Release, geänderte apps.yaml oder Zendure-Umbau: Bewährung beginnt neu. 14 Tage bestanden → Push, Wert bleibt aktiv bis er in apps.yaml steht.
+- `sensor.speicherpilot_lernstatus`: Attribut `rueckfallstatus` ersetzt durch `rueckstellung` (Text) und `stufe_b` (aktiv, Sperren, Verlauf). Neue Optionen (mit Vorgaben): `stufe_b_entity`, `stufe_b_push`, `stufe_b_zustand`, `stufe_b_lauf`, `stufe_b_nachtbewertung`.
+- Ohne Helfer oder mit leerem Helfer unverändert Stufe A. Gehört zu Solver 1.8. Einzelheiten in RELEASE_AUSWERTUNG_1.9.md.
+
 ## 1.8
 
 - Nachtbewertung 1.3.6: Schwelle für „Netzladung nicht umgesetzt“ von 0,1 auf 0,25 kWh angehoben (gilt für Warnung, Hauptstatus „prüfbedarf“ und Umsetzungsbewertung). Anlass Nacht 30.11./01.12.2026: 0,12 kWh Abweichung beim AC+ (rund 1 % SoC, Rundung) löste „prüfbedarf“ aus. Echte Abweichungen der Historie (0,18; 1,94; 3,52 kWh) liegen darüber. Die Abweichung selbst wird weiter ausgewiesen.

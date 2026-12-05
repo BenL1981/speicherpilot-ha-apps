@@ -6,8 +6,8 @@ In Home Assistant: **Einstellungen → Apps → App-Store → ⋮ → Repository
 
 | App | Slug | Version |
 |---|---|---|
-| SpeicherPilot inkl. EV-Solver | `speicherpilot_solver` | 1.7 |
+| SpeicherPilot inkl. EV-Solver | `speicherpilot_solver` | 1.8 |
 | SpeicherPilot EV-Brücke | `speicherpilot_ev_bruecke` | 1.4 |
-| SpeicherPilot Auswertung | `speicherpilot_auswertung` | 1.8 |
+| SpeicherPilot Auswertung | `speicherpilot_auswertung` | 1.9 |
 
 Fertige Images (aarch64, amd64): `ghcr.io/benl1981/<arch>-<slug>`.

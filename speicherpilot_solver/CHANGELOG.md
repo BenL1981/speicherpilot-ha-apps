@@ -1,3 +1,8 @@
+## 1.8
+
+- Stufe B: Der Solver liest in jedem Lauf `input_text.speicherpilot_stufe_b` (`parameter=wert`). Ein gültiger Wert für `terminal_value_quantile` (0,2–0,7), `reserve_premium_eur_per_kwh` (0–0,10) oder `tail_reserve_hours` (2–10, ganzzahlig) ersetzt den Wert aus apps.yaml; leer, fehlend oder ungültig → apps.yaml wie bisher. Neues Diagnose-Attribut `diagnostics.stufe_b` (aktiv, hinweis) am Plan-Sensor.
+- Python-App 3.9.4. Ohne Helfer keine Verhaltensänderung. Gehört zu Auswertung 1.9. Einzelheiten in RELEASE_SOLVER_1.8.md und RELEASE_AUSWERTUNG_1.9.md.
+
 ## 1.7
 
 - SENEC-Untergrenze folgt dem aktuellen „AKKU LEER“-Stand: Meldet der SENEC „AKKU LEER“ (oder „NOTLADUNG“) bei höchstens 20 % SoC, gilt der SoC von jetzt als Untergrenze, nach oben wie nach unten. Bisher blieb der niedrigste je gesehene Wert stehen. Folge am 23./24.11.2026: Die Untergrenze hing bei 1,0 %, der SENEC hielt aber 9 % (Schutzladung); der Plan ließ ihn auf 1 % entladen, jede genehmigte Stunde der ID.4-Reserve galt als „SENEC nicht leer“ und es wurde nicht geladen.
