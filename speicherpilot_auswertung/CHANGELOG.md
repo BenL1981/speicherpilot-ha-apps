@@ -1,3 +1,7 @@
+## 1.11
+
+- Ex-post 1.4.1: Texte zeigen die tatsächliche Stufe. Attribut `stufe` am Lernstatus: `C (automatische Übernahme an)`, `A (Automatik aus, nur Vorschlag)` oder `B (parameter=wert, status)`; Startmeldung und `status_text` entsprechend. Keine Verhaltensänderung.
+
 ## 1.10
 
 - Ex-post 1.4.0: **Stufe C – automatische Übernahme.** Ist `input_boolean.speicherpilot_auto_uebernahme` an, schreibt Ex-post nach einem finalen Tag einen Vorschlag, der das Lern-Tor besteht (mind. 14 Tage, an ≥ 70 % der Tage besser, Vorteil > 2 Standardfehler und > Modellunsicherheit, keine Mindest-SoC-Treffer mehr), selbst in den Stufe-B-Helfer und schickt einen Push. Danach Bewährung und automatische Rückstellung wie Stufe B. Nur ein Parameter gleichzeitig, nur Einstellungen, die der Solver kennt, keine gesperrten Werte. Schalter aus oder fehlend: unverändert.
