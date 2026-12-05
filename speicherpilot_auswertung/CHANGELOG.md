@@ -1,3 +1,7 @@
+## 1.10
+
+- Ex-post 1.4.0: **Stufe C – automatische Übernahme.** Ist `input_boolean.speicherpilot_auto_uebernahme` an, schreibt Ex-post nach einem finalen Tag einen Vorschlag, der das Lern-Tor besteht (mind. 14 Tage, an ≥ 70 % der Tage besser, Vorteil > 2 Standardfehler und > Modellunsicherheit, keine Mindest-SoC-Treffer mehr), selbst in den Stufe-B-Helfer und schickt einen Push. Danach Bewährung und automatische Rückstellung wie Stufe B. Nur ein Parameter gleichzeitig, nur Einstellungen, die der Solver kennt, keine gesperrten Werte. Schalter aus oder fehlend: unverändert.
+
 ## 1.9
 
 - Ex-post 1.3.0: **Stufe B – automatische Rückstellung** (STUFE_B_RUECKSTELLUNG.md). Steht im Helfer `input_text.speicherpilot_stufe_b` ein von Ben freigegebener Wert (`parameter=wert`, nur `terminal_value_quantile`, `reserve_premium_eur_per_kwh`, `tail_reserve_hours`), rechnet Ex-post den Stand aus apps.yaml als Schattenkandidat `basis` mit und prüft nach jedem finalen Tag die Auslöser (mehr Mindest-SoC-Treffer, Nachtbewertung `fehler`, Tagesnachteil > 0,50 €, ab Tag 7 kumuliert, Solver-Zustand > 60 min nicht ok, > 5 % ungültige Läufe; nach 14 Tagen ohne Vorteil). Auslöser → Helfer leeren (Solver plant ab dem nächsten Lauf mit apps.yaml), iPhone-Push, Wert 30 Tage gesperrt. Solver-Release, geänderte apps.yaml oder Zendure-Umbau: Bewährung beginnt neu. 14 Tage bestanden → Push, Wert bleibt aktiv bis er in apps.yaml steht.
