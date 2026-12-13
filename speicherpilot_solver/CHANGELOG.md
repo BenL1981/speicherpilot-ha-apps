@@ -1,3 +1,9 @@
+## 1.9
+
+- SENEC-Aussetzer brechen den Plan nicht mehr ab: Meldet die SENEC-Integration keinen SoC (`unknown`), plant der Solver mit dem letzten gültigen SENEC-SoC weiter. Meldete der SENEC zuletzt „AKKU LEER“ oder „NOTLADUNG“, gilt das für den ganzen Ausfall (der SoC kann dann nur steigen, der alte Wert ist der vorsichtige), sonst höchstens `senec_soc_halten_minuten` (neu, Standard 30). Diagnose: Befund `held_last` mit Hinweis in den SoC-Details. Nach einem Neustart ohne gültigen SENEC-Wert bleibt es beim bisherigen Fehler.
+- Anlass: Nacht 12./13.12.2026, 12 SENEC-Aussetzer (zusammen ~100 min, längster 81 min) – jedes Mal „Battery SoC unavailable: sensor.senec_battery_charge_percent“, Plan zurückgezogen.
+- Python-App 3.9.5. Rückweg: Solver 1.8 (3.9.4).
+
 ## 1.8
 
 - Stufe B: Der Solver liest in jedem Lauf `input_text.speicherpilot_stufe_b` (`parameter=wert`). Ein gültiger Wert für `terminal_value_quantile` (0,2–0,7), `reserve_premium_eur_per_kwh` (0–0,10) oder `tail_reserve_hours` (2–10, ganzzahlig) ersetzt den Wert aus apps.yaml; leer, fehlend oder ungültig → apps.yaml wie bisher. Neues Diagnose-Attribut `diagnostics.stufe_b` (aktiv, hinweis) am Plan-Sensor.

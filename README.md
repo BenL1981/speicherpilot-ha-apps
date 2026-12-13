@@ -6,7 +6,7 @@ In Home Assistant: **Einstellungen → Apps → App-Store → ⋮ → Repository
 
 | App | Slug | Version |
 |---|---|---|
-| SpeicherPilot inkl. EV-Solver | `speicherpilot_solver` | 1.8 |
+| SpeicherPilot inkl. EV-Solver | `speicherpilot_solver` | 1.9 |
 | SpeicherPilot EV-Brücke | `speicherpilot_ev_bruecke` | 1.4 |
 | SpeicherPilot Auswertung | `speicherpilot_auswertung` | 1.11 |
 
