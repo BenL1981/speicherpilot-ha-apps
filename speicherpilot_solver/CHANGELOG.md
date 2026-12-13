@@ -1,3 +1,9 @@
+## 1.10
+
+- Reserve-Vorlaufzeit je Fahrzeug: neue Einstellung `reserve_min_lead_minutes` am Fahrzeug (sonst wie bisher `min_lead_minutes`, 45). ID.4 jetzt 30 min, weil Home Assistant ID.4-Anfragen in Sekunden bestätigt; die Antwortfrist bleibt mindestens 15 min (`response_margin_minutes`). Anlass 13.12.2026: Antrag um 15:19 plante 16–17 Uhr zu 40,2 ct, 15–16 Uhr zu 37 ct war wegen 45 min Vorlauf gesperrt. Q6 (Freigabe nur von Hand) unverändert.
+- Reserve-Modul 1.0.7: Endet ein genehmigtes Fenster im aktiven Betrieb ohne Ladung (< 0,1 kWh), sperrt das neue Anfragen nur noch `retry_minutes` (30) statt `repeat_after_hours` (12 h) wie bei einer unbeantworteten Anfrage – einmal; ein zweites leeres Fenster in Folge, Schattenbetrieb oder eine Teilladung behalten die bisherige Regel (keine Anfrageschleife, wenn Laden dauerhaft scheitert). Neues Feld `ohne_ladung` im Ergebnis.
+- Python-App 3.9.6. Rückweg: Solver 1.9 (3.9.5) bzw. Zeile `reserve_min_lead_minutes` in apps.yaml entfernen.
+
 ## 1.9
 
 - SENEC-Aussetzer brechen den Plan nicht mehr ab: Meldet die SENEC-Integration keinen SoC (`unknown`), plant der Solver mit dem letzten gültigen SENEC-SoC weiter. Meldete der SENEC zuletzt „AKKU LEER“ oder „NOTLADUNG“, gilt das für den ganzen Ausfall (der SoC kann dann nur steigen, der alte Wert ist der vorsichtige), sonst höchstens `senec_soc_halten_minuten` (neu, Standard 30). Diagnose: Befund `held_last` mit Hinweis in den SoC-Details. Nach einem Neustart ohne gültigen SENEC-Wert bleibt es beim bisherigen Fehler.
