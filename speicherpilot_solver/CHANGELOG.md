@@ -1,3 +1,9 @@
+## 1.11
+
+- Reserve lädt mit voller Leistung: Eine genehmigte Mindestreserve-Ladung läuft mit `max_current_a` (NRGkick einphasig, 14 A ≈ 3,2 kW) statt mit dem Stundenmittel der geplanten Menge. Anlass 13.12.2026: 1,93 kWh von 16 bis 17 Uhr gleichmäßig verteilt ergaben 10 A. Die SoC-Schätzung (Fahrzeugmeldung + NRGkick-Zähler) beendet die Ladung nach der geplanten Menge beim nächsten Lauf (höchstens 5 min später). Der Garagen-Stromkreis (14 A) gilt weiter für beide Fahrzeuge zusammen (Solver und Brücke).
+- Reserve-Modul 1.0.8, Nachladen im selben Fenster: Die freigegebene Höchstmenge umfasst mindestens die geplante Menge plus einen SoC-Prozentpunkt (`topup_soc_pct`, 1,0; ID.4 ≈ 0,96 kWh), sonst wie bisher +10 %. Meldet das Fahrzeug danach noch zu wenig (ganze Prozent, Ladeverluste), plant der Solver den Rest im noch laufenden Fenster aus dem Restbudget statt einer neuen Anfrage. Höchstkosten wachsen entsprechend (Mitteilung nennt sie wie bisher).
+- Python-App 3.9.7. Rückweg: Solver 1.10 (3.9.6).
+
 ## 1.10
 
 - Reserve-Vorlaufzeit je Fahrzeug: neue Einstellung `reserve_min_lead_minutes` am Fahrzeug (sonst wie bisher `min_lead_minutes`, 45). ID.4 jetzt 30 min, weil Home Assistant ID.4-Anfragen in Sekunden bestätigt; die Antwortfrist bleibt mindestens 15 min (`response_margin_minutes`). Anlass 13.12.2026: Antrag um 15:19 plante 16–17 Uhr zu 40,2 ct, 15–16 Uhr zu 37 ct war wegen 45 min Vorlauf gesperrt. Q6 (Freigabe nur von Hand) unverändert.
