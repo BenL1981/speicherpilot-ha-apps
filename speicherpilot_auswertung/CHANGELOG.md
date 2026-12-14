@@ -1,3 +1,7 @@
+## 1.12
+
+- Ex-post 1.4.2: Das Optimum (perfekter Rückblick) bleibt lösbar, wenn ein Zendure auf oder unter Mindest-SoC startet und nicht laden kann (SENEC mit Restenergie sperrt Netzladen, Nacht, Datenlücke). Die Untergrenze folgt jetzt der Selbstentladung statt fest auf dem Startwert zu stehen. Vorher brach die Auswertung mit „HiGHS Infeasible“ ab (Nacht 11.12.2026, nach 4 Versuchen aufgegeben). Ergebnisversion bleibt 1.0.0.
+
 ## 1.11
 
 - Ex-post 1.4.1: Texte zeigen die tatsächliche Stufe. Attribut `stufe` am Lernstatus: `C (automatische Übernahme an)`, `A (Automatik aus, nur Vorschlag)` oder `B (parameter=wert, status)`; Startmeldung und `status_text` entsprechend. Keine Verhaltensänderung.
