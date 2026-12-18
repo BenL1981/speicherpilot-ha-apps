@@ -1,3 +1,11 @@
+## 1.13
+
+- Ex-post 1.4.3 (Audit 18.12.2026, H1/H2/M3), wichtig bei eingeschalteter Stufe C:
+  - **Lernbestand nach Basis:** Jeder finale Tag speichert die Basis (`terminal_value_quantile`, `reserve_premium_eur_per_kwh`, `tail_reserve_hours`), aus der seine Kandidaten abgeleitet sind. Das Lern-Tor und damit Stufe C zählen nur Tage mit derselben Basis wie heute; nach einem Basiswechsel kann ein gleichnamiger Kandidat mit anderem Wert nicht mehr mit alten Beweistagen übernommen werden. Ältere Tage ohne gespeicherte Basis werden aus ihren Kandidatenwerten zurückgerechnet, aber nur, wo das eindeutig ist (kein Kandidat an einer Lerngrenze); sonst zählen sie nicht.
+  - **Frist der Bewährung:** Kommt eine Bewährung nicht innerhalb von 21 Kalendertagen (14 + 7) ab Bewährungsbeginn zum Abschluss (z. B. weil finale Läufe dauerhaft scheitern), wird der Wert wie bei jedem anderen Auslöser zurückgestellt: Helfer leeren, Push, 30 Tage Sperre.
+  - **Nach „bestanden“:** Ex-post rechnet Replay und Kandidaten weiter mit dem Helferwert, der live läuft, bis er in apps.yaml steht (ohne Basis-Schattenkandidat).
+  - Ergebnisversion bleibt 1.0.0 (gespeicherte Tage bleiben vergleichbar und werden nicht neu gerechnet).
+
 ## 1.12
 
 - Ex-post 1.4.2: Das Optimum (perfekter Rückblick) bleibt lösbar, wenn ein Zendure auf oder unter Mindest-SoC startet und nicht laden kann (SENEC mit Restenergie sperrt Netzladen, Nacht, Datenlücke). Die Untergrenze folgt jetzt der Selbstentladung statt fest auf dem Startwert zu stehen. Vorher brach die Auswertung mit „HiGHS Infeasible“ ab (Nacht 11.12.2026, nach 4 Versuchen aufgegeben). Ergebnisversion bleibt 1.0.0.

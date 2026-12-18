@@ -1,3 +1,9 @@
+## 1.12
+
+- Reserve ohne Pause am Stundenwechsel: Eine genehmigte Mindestreserve-Ladung stoppte bei jedem Stundenwechsel um xx:57 und lud erst ab xx:00 weiter (18.12.2026, 03:57:13 und 04:57:13). Die Fensterwahl (`<fz>_reserve_early`) zählte die laufende, nur noch Minuten lange Stunde wie eine ganze; passte der Rest in die nächste Stunde, nahm der Solver sie heraus. Jetzt kostet die laufende Stunde in dieser Stufe nichts, die anschließende Stufe „früh laden“ (`prefer_early`) legt die Energie wieder in die laufende Stunde. Die Wahl zwischen späteren Stunden bleibt unverändert.
+- Reserve-Vorschlag mit dem Ladewirkungsgrad des Fahrzeugs (ID.4 0,80) statt pauschal 0,90: Der Nachlade-Puffer von einem SoC-Prozentpunkt (Reserve 1.0.8) war bisher zu klein (ID.4: 0,86 statt 0,96 kWh).
+- Python-App 3.9.8. Rückweg: Solver 1.11 (3.9.7).
+
 ## 1.11
 
 - Reserve lädt mit voller Leistung: Eine genehmigte Mindestreserve-Ladung läuft mit `max_current_a` (NRGkick einphasig, 14 A ≈ 3,2 kW) statt mit dem Stundenmittel der geplanten Menge. Anlass 13.12.2026: 1,93 kWh von 16 bis 17 Uhr gleichmäßig verteilt ergaben 10 A. Die SoC-Schätzung (Fahrzeugmeldung + NRGkick-Zähler) beendet die Ladung nach der geplanten Menge beim nächsten Lauf (höchstens 5 min später). Der Garagen-Stromkreis (14 A) gilt weiter für beide Fahrzeuge zusammen (Solver und Brücke).

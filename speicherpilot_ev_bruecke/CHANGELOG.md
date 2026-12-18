@@ -1,3 +1,10 @@
+## 1.5
+
+- Feste Obergrenzen für Reserve-Freigaben: Liegt ein Wert der genehmigten Ausnahme über `reserve_max_preis_eur` (1,00 €/kWh), `reserve_max_netz_kwh` (60 kWh) oder `reserve_max_kosten_eur` (30 €), gilt der Plan des Fahrzeugs als ungültig (Ladepunkt off, ERROR „über der festen Obergrenze“). Ein Einheitenfehler im Solver (ct statt €) erreicht EVCC nicht mehr als `smartCostLimit`.
+- Direktstopp nach Absturz: Zeigt die Zustandsdatei beim Start eine laufende Freigabe (Reserve oder Nachlauf, „Ladefreigabe ein und freigegeben“), stoppt die Brücke EVCC auch dann direkt, wenn schon der erste Takt Home Assistant nicht erreicht.
+- Weniger Warnungen nach Neustarts: Eine Reserve-Freigabe, die ein gültiger, frischer Plan nicht mehr nennt (vom Solver beendet, z. B. „Mindestreserve erreicht“), wird im Konto sofort als beendet gespeichert. Nach dem nächsten Neustart erscheint sie nicht mehr als Fortsetzungskandidat; bereits beendete Einträge werden beim Start nicht mehr als WARNING gemeldet. Echte Fortsetzungen bleiben unverändert und sichtbar.
+- Python-Brücke 1.2.16. Drei neue Einstellungen mit Vorgabe (nicht in `apps.yaml`), sonst keine Sensoren, Attribute, Einheiten, Statuswerte oder Zustandsformate geändert (`schema` 1). Einzelheiten in RELEASE_EV_BRUECKE_1.5.md.
+
 ## 1.4
 
 - Versionszählung: Auf EV-Brücke 1.3.23 folgt EV-Brücke 1.4.
