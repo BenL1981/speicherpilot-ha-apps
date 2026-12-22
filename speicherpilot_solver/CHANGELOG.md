@@ -1,3 +1,9 @@
+## 1.13
+
+- Reserve-Fenster: Die Suche nimmt die laufende teure Stunde nicht mehr mit. Seit 1.12 kostete die laufende Stunde in der Fensterwahl nichts, auch bei der Suche nach einem neuen Fenster (21.12.2026, 15:06: Laden zu 48,75 ct statt nur nachts zu 39 ct). Kostenlos ist sie jetzt nur bei einer genehmigten Ladung; diese läuft weiter ohne Pause um xx:57.
+- Lastprofil: Die Spülmaschine wird jetzt wirklich herausgerechnet. Ihre Steckdose meldet im Ruhezustand stundenlang nichts Neues, das zählte nach 3 Stunden als Datenlücke; die Abdeckung blieb unter 80 % (129 von 134 h). 0 W gilt nun, bis ein neuer Wert oder ein Ausfall kommt. Nicht lesbare Abschnitte bleiben eine Lücke. Der Hausverbrauch selbst ist unverändert.
+- Python-App 3.9.9, Reserve-Modul 1.0.9. Rückweg: Solver 1.12 (3.9.8).
+
 ## 1.12
 
 - Reserve ohne Pause am Stundenwechsel: Eine genehmigte Mindestreserve-Ladung stoppte bei jedem Stundenwechsel um xx:57 und lud erst ab xx:00 weiter (18.12.2026, 03:57:13 und 04:57:13). Die Fensterwahl (`<fz>_reserve_early`) zählte die laufende, nur noch Minuten lange Stunde wie eine ganze; passte der Rest in die nächste Stunde, nahm der Solver sie heraus. Jetzt kostet die laufende Stunde in dieser Stufe nichts, die anschließende Stufe „früh laden“ (`prefer_early`) legt die Energie wieder in die laufende Stunde. Die Wahl zwischen späteren Stunden bleibt unverändert.
