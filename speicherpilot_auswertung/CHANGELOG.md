@@ -1,3 +1,12 @@
+## 1.14
+
+- Ex-post 1.5.0 / Ergebnisversion 1.1.0: Die Nachrechnung rechnet jetzt wie der echte Solver.
+  - **Gleiche Einstellungen:** `reserve_from_grid`, die Ladekurve der Zendures, die gemeldete SENEC-Untergrenze (AKKU LEER) und die geplanten Lasten (Spülmaschine) gelten auch in der Nachrechnung. Untergrenze und Lasten bestimmt derselbe Code wie live, gespeist aus dem Recorder.
+  - **Datenlücken** zählen nicht mehr als Modellfehler.
+  - **Verschleiß** steckt jetzt in den bereinigten Kosten, wie im Solver und im Optimum.
+  - **Lernbestand:** Es zählen nur Tage der neuen Ergebnisversion. Die letzten 30 Tage werden nach dem Update einmal im Hintergrund aus dem Recorder neu gerechnet; bis das fertig ist, übernimmt Stufe C nichts.
+  - Das Lerntor (Hürden, 14 Tage) ist unverändert. Eine Auswertung dauert länger als bisher.
+
 ## 1.13
 
 - Ex-post 1.4.3 (Audit 18.12.2026, H1/H2/M3), wichtig bei eingeschalteter Stufe C:
