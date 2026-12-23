@@ -1,3 +1,10 @@
+## 1.15
+
+- Referenz 1.4.0:
+  - **Optimierungsgewinn (€ und %) zählt seit dem Start** am 24.10.2026 statt über 30 Tage. Er enthält nur Geld: keinen Verschleiß und keine Bewertung des Speicherinhalts. Der 30-Tage-Wert steht weiter in den Attributen (`gewinn_30_tage_eur`).
+  - **Neuer Sensor `sensor.speicherpilot_referenz_kwh_preis`:** Was eine verbrauchte Kilowattstunde heute wirklich kostet, alle 5 Minuten neu. Strom aus dem Speicher zählt mit seinem echten Einkaufspreis samt Verlusten, Solarstrom mit 0 ct. Attribute: gestern, 30 Tage, Monat, seit Start, getrennt nach Haus und Autos, Tagesverlauf.
+  - Nach dem Update wird der neue Sensor einmal aus dem Recorder zurückgerechnet; bis das fertig ist, stehen die anderen Referenzwerte still. Die bisherigen Bücher bleiben unverändert.
+
 ## 1.14
 
 - Ex-post 1.5.0 / Ergebnisversion 1.1.0: Die Nachrechnung rechnet jetzt wie der echte Solver.

@@ -8,6 +8,6 @@ In Home Assistant: **Einstellungen → Apps → App-Store → ⋮ → Repository
 |---|---|---|
 | SpeicherPilot inkl. EV-Solver | `speicherpilot_solver` | 1.13 |
 | SpeicherPilot EV-Brücke | `speicherpilot_ev_bruecke` | 1.5 |
-| SpeicherPilot Auswertung | `speicherpilot_auswertung` | 1.14 |
+| SpeicherPilot Auswertung | `speicherpilot_auswertung` | 1.15 |
 
 Fertige Images (aarch64, amd64): `ghcr.io/benl1981/<arch>-<slug>`.
