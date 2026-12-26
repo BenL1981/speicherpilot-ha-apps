@@ -1,3 +1,9 @@
+## 1.15
+
+- Ein nicht angestecktes Auto wird nicht mehr eingeplant. Bisher war nur die laufende Stunde gesperrt; ab der nächsten plante der Solver, als wäre es angesteckt (26.12.2026: Audi Q6 ausgesteckt, trotzdem 11,2 kWh für 03–07 Uhr im Plan; dem ID.4 fehlten diese Stunden, Plan 89,6 statt 100 %). Beim Anstecken plant der Solver wie bisher sofort neu.
+- `ziel_fehlmenge_kwh` ist leer, solange das Auto nicht angesteckt ist.
+- Python-App 3.10.1. Rückweg: Solver 1.14 (3.10.0).
+
 ## 1.14
 
 - Freie Tage: Der ID.4 darf samstags, sonntags sowie an Feiertagen und in Schulferien (NRW) bis 08:00 laden (`free_day_target_time`), sonst wie bisher bis 06:45. Die Tage kommen aus `input_text.neogrid_freie_tage`; fehlt der Helfer, gelten nur die Wochenenden.
