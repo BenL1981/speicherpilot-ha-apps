@@ -1,3 +1,13 @@
+## 1.14
+
+- Freie Tage: Der ID.4 darf samstags, sonntags sowie an Feiertagen und in Schulferien (NRW) bis 08:00 laden (`free_day_target_time`), sonst wie bisher bis 06:45. Die Tage kommen aus `input_text.neogrid_freie_tage`; fehlt der Helfer, gelten nur die Wochenenden.
+- Vollladen: Stunden unter dem Preis aus `input_number.neogrid_id4_voll_laden_unter` laden den ID.4 über 70 % hinaus bis 100 %. Haus, Speicher, Mindest-SoC und Ladeziele beider Autos gehen vor.
+- Speicher-Netzladung wird nur noch in Stunden geplant, die der Echtzeit-Arbiter auch ausführt (Wirtschaftsvorteil über −3 ct/kWh).
+- Plan auch mit weniger als 6 bekannten Preisstunden (Preise des Folgetags fehlen am späten Abend).
+- Reserve: Zwischen 06:00 und 14:30 wartet eine neue Fenstersuche auf die Preise der kommenden Nacht (12.12.2026: 41,5 statt 34,3 ct).
+- Hausverbrauch über dem Netzlimit macht die Planung nicht mehr unlösbar.
+- Python-App 3.10.0, Reserve-Modul 1.0.10. Rückweg: Solver 1.13 (3.9.9).
+
 ## 1.13
 
 - Reserve-Fenster: Die Suche nimmt die laufende teure Stunde nicht mehr mit. Seit 1.12 kostete die laufende Stunde in der Fensterwahl nichts, auch bei der Suche nach einem neuen Fenster (21.12.2026, 15:06: Laden zu 48,75 ct statt nur nachts zu 39 ct). Kostenlos ist sie jetzt nur bei einer genehmigten Ladung; diese läuft weiter ohne Pause um xx:57.
