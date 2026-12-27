@@ -1,3 +1,8 @@
+## 1.16
+
+- Keine Meldung „Umsetzungsfehler (Arbiter/Gerät)“ mehr, solange der Saunaofen läuft (`input_boolean.sauna_ofen_laeuft`). Der Arbiter sperrt das Entladen der Zendure dann absichtlich (27.12.2026, 14:20: Plan 1500 W, Limit 0 W). Echte Abweichungen werden weiter nach zwei Läufen gemeldet.
+- Python-App 3.10.2. Rückweg: Solver 1.15 (3.10.1).
+
 ## 1.15
 
 - Ein nicht angestecktes Auto wird nicht mehr eingeplant. Bisher war nur die laufende Stunde gesperrt; ab der nächsten plante der Solver, als wäre es angesteckt (26.12.2026: Audi Q6 ausgesteckt, trotzdem 11,2 kWh für 03–07 Uhr im Plan; dem ID.4 fehlten diese Stunden, Plan 89,6 statt 100 %). Beim Anstecken plant der Solver wie bisher sofort neu.
