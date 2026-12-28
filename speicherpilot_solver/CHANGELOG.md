@@ -1,3 +1,13 @@
+## 1.17
+
+- Audi Q6, freie Tage (Urlaub, Feiertag NRW, Wochenende): Das Ziel „70 % bis 12:00“ gilt nicht. Der Q6 lädt in den günstigsten bekannten Stunden unter `input_number.neogrid_q6_voll_laden_unter` (Start 25 ct) bis 100 %, auch über mehrere Nächte; Pflicht ist nur der Mindest-SoC. Zum nächsten Arbeitstag gelten wieder 70 % bis 12:00.
+- Audi Q6, Arbeitstage: Stunden unter diesem Preis laden ebenfalls über 70 % hinaus.
+- Audi Q6, Fahrten: Zu einem Termin mit auswärtiger Adresse ist er zur Abfahrt voll (Terminbeginn − 2 Stunden). Das Ziel steigt schon Tage vorher, weil eine volle Ladung mehrere Nächte braucht.
+- Audi Q6, Preis: Stunden ab der Erstattung (`input_number.neogrid_q6_erstattung_je_kwh`, 34 ct) lädt er nur als freigegebene Reserve-Ausnahme, auch wenn die gemeinsame Preisgrenze höher steht und auch vor Fahrten.
+- Kalender ohne Eintrag oder nicht lesbar: 70 % bis 12:00 wie bisher; Wochenenden gelten immer als frei.
+- Neu im Fahrzeugsensor: `ladeziel_grund`; `ladeziel_pct` zeigt das tatsächliche Ziel.
+- Python-App 3.11.0. Rückweg: Solver 1.16 (3.10.2).
+
 ## 1.16
 
 - Keine Meldung „Umsetzungsfehler (Arbiter/Gerät)“ mehr, solange der Saunaofen läuft (`input_boolean.sauna_ofen_laeuft`). Der Arbiter sperrt das Entladen der Zendure dann absichtlich (27.12.2026, 14:20: Plan 1500 W, Limit 0 W). Echte Abweichungen werden weiter nach zwei Läufen gemeldet.
